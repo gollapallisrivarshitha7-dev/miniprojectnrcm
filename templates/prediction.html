@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Disaster Prediction</h1>
+    <p class="page-subtitle">Analyze location data and predict potential disasters</p>
+</div>
+
+<div class="prediction-container">
+    <div class="prediction-form-card">
+        <h2>Prediction Input</h2>
+        
+        <form method="POST" action="{{ url_for('predict') }}" enctype="multipart/form-data" class="prediction-form">
+            <div class="form-group">
+                <label for="zone_name">Zone Name</label>
+                <input type="text" name="zone_name" id="zone_name" required class="form-input" placeholder="Enter zone/area name">
+            </div>
+            
+            <div class="form-group">
+                <label for="user_name">Your Name</label>
+                <input type="text" name="user_name" id="user_name" required class="form-input" placeholder="Enter your name">
+            </div>
+            
+            <div class="location-section">
+                <h3>Location Data</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="latitude">Latitude</label>
+                        <input type="number" name="latitude" id="latitude" step="any" class="form-input" placeholder="0.000000">
+                    </div>
+                    <div class="form-group">
+                        <label for="longitude">Longitude</label>
+                        <input type="number" name="longitude" id="longitude" step="any" class="form-input" placeholder="0.000000">
+                    </div>
+                </div>
+                <button type="button" onclick="getLocation()" class="location-button">📍 Get Current Location</button>
+            </div>
+            
+            <div class="upload-section">
+                <h3>Test Data (Optional)</h3>
+                <div class="file-input-wrapper">
+                    <input type="file" name="test_data" accept=".csv" class="file-input" id="test-file">
+                    <label for="test-file" class="file-label">
+                        <span class="file-icon">📄</span>
+                        <span class="file-text">Upload CSV Test Data</span>
+                    </label>
+                </div>
+                <p class="file-help">Upload a CSV file with a single row of test data</p>
+            </div>
+            
+            <button type="submit" class="predict-button">🎯 Make Prediction</button>
+        </form>
+    </div>
+    
+            </div>
+    </div>
+</div>
+
+<script>
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            document.getElementById('latitude').value = position.coords.latitude;
+            document.getElementById('longitude').value = position.coords.longitude;
+        }, function(error) {
+            alert('Error getting location: ' + error.message);
+        });
+    } else {
+        alert('Geolocation is not supported by this browser.');
+    }
+}
+</script>
+{% endblock %}

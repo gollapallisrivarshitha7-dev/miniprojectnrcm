@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Dataset Analysis</h1>
+    <p class="page-subtitle">Comprehensive analysis of your dataset structure and content</p>
+</div>
+
+<div class="analysis-container">
+    <!-- Compact dataset statistics -->
+    <div class="dataset-stats">
+        <div class="stat-card">
+            <h3>Rows</h3>
+            <p class="stat-value">{{ dataset_info.shape[0] }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Columns</h3>
+            <p class="stat-value">{{ dataset_info.shape[1] }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Missing Values</h3>
+            <p class="stat-value">{{ dataset_info.missing_data }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Duplicate Rows</h3>
+            <p class="stat-value">{{ dataset_info.duplicate_rows }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Memory Usage</h3>
+            <p class="stat-value">{{ "%.2f"|format(dataset_info.info.memory_usage / 1024) }} KB</p>
+        </div>
+    </div>
+    
+    <!-- Two-column layout for better screen utilization -->
+    <div class="compact-layout">
+        <!-- Dataset structure information -->
+        <div class="info-section">
+            <div class="data-card">
+                <h2>Dataset Structure</h2>
+                <div class="structure-info">
+                    <h3>Column Information</h3>
+                    <div class="columns-grid">
+                        {% for column, dtype in dataset_info.dtypes.items() %}
+                        <div class="column-info">
+                            <span class="column-name">{{ column }}</span>
+                            <span class="column-type">{{ dtype }}</span>
+                            <span class="column-unique">{{ dataset_info.info.unique_counts[column] }} unique</span>
+                            <span class="column-nulls">{{ dataset_info.info.null_counts[column] }} nulls</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Stacked data sections with scrollable containers -->
+        <div class="data-sections">
+            <!-- Dataset head display -->
+            <div class="data-section">
+                <div class="data-card">
+                    <h2>Dataset Head</h2>
+                    <div class="table-container">
+                        {{ dataset_info.head | safe }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dataset tail display -->
+            <div class="data-section">
+                <div class="data-card">
+                    <h2>Dataset Tail</h2>
+                    <div class="table-container">
+                        {{ dataset_info.tail | safe }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Statistical summary -->
+            <div class="data-section">
+                <div class="data-card">
+                    <h2>Statistical Summary</h2>
+                    <div class="table-container">
+                        {{ dataset_info.describe | safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Enhanced table styling to ensure proper display */
+.analysis-container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.dataset-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.stat-card h3 {
+    color: #2E86AB;
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+.compact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    height: calc(100vh - 300px);
+}
+
+.info-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.data-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+}
+
+.data-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    height: fit-content;
+}
+
+.data-card h2 {
+    color: #2E86AB;
+    margin: 0 0 15px 0;
+    font-size: 18px;
+    font-weight: 600;
+    border-bottom: 2px solid #2E86AB;
+    padding-bottom: 8px;
+}
+
+.columns-grid {
+    display: grid;
+    gap: 10px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.column-info {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 10px;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.column-name {
+    font-weight: 600;
+    color: #2E86AB;
+}
+
+.column-type {
+    color: #A23B72;
+    font-family: monospace;
+}
+
+.column-unique, .column-nulls {
+    color: #666;
+    text-align: center;
+}
+
+.table-container {
+    max-height: 200px;
+    overflow: auto;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+}
+
+/* Fixed table styling to ensure proper display */
+.table-container table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 12px !important;
+    margin: 0 !important;
+}
+
+.table-container th {
+    background: #2E86AB !important;
+    color: white !important;
+    padding: 8px 6px !important;
+    text-align: left !important;
+    font-weight: 600 !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10 !important;
+}
+
+.table-container td {
+    padding: 6px !important;
+    border-bottom: 1px solid #e9ecef !important;
+    text-align: left !important;
+    word-wrap: break-word !important;
+    max-width: 150px !important;
+}
+
+.table-container tr:nth-child(even) {
+    background-color: #f8f9fa !important;
+}
+
+.table-container tr:hover {
+    background-color: #e3f2fd !important;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .compact-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    
+    .data-sections {
+        overflow-y: visible;
+    }
+    
+    .column-info {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+    
+    .table-container {
+        max-height: 300px;
+    }
+}
+</style>
+{% endblock %}

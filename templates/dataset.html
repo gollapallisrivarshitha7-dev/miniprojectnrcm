@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Dataset Management</h1>
+    <p class="page-subtitle">Upload and analyze your environmental data</p>
+</div>
+
+<div class="upload-section">
+    <div class="upload-card">
+        <div class="upload-icon">📊</div>
+        <h2>Upload Dataset</h2>
+        <p>Select a CSV file containing your environmental and geographical data</p>
+        
+        <form method="POST" action="{{ url_for('upload_dataset') }}" enctype="multipart/form-data" class="upload-form">
+            <div class="file-input-wrapper">
+                <input type="file" name="dataset" accept=".csv" required class="file-input" id="dataset-file">
+                <label for="dataset-file" class="file-label">
+                    <span class="file-icon">📁</span>
+                    <span class="file-text">Choose CSV File</span>
+                </label>
+            </div>
+            <button type="submit" class="submit-button">Upload Dataset</button>
+        </form>
+        
+        <div class="upload-info">
+            <h3>Dataset Requirements:</h3>
+            <ul>
+                <li>CSV format with headers</li>
+                <li>Environmental features (temperature, humidity, pressure, etc.)</li>
+                <li>Geographical coordinates (latitude, longitude)</li>
+                <li>Target column for disaster type (optional)</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

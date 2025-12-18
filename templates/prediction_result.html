@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Prediction Results</h1>
+    <p class="page-subtitle">AI analysis complete</p>
+</div>
+
+<div class="result-container">
+    <div class="result-card {% if is_emergency %}emergency{% else %}normal{% endif %}">
+        <div class="result-header">
+            {% if is_emergency %}
+            <div class="alert-icon">🚨</div>
+            <h2 class="result-title emergency-title">EMERGENCY DETECTED</h2>
+            {% else %}
+            <div class="alert-icon">✅</div>
+            <h2 class="result-title normal-title">All Clear</h2>
+            {% endif %}
+        </div>
+        
+        <div class="prediction-details">
+            <div class="detail-item">
+                <span class="detail-label">Status:</span>
+                <span class="detail-value prediction-type {{ prediction.lower() }}">{{ prediction }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Confidence:</span>
+                <span class="detail-value">{{ "%.1f%%" | format(confidence) }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Location:</span>
+                <span class="detail-value">{{ zone_name }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Coordinates:</span>
+                <span class="detail-value">{{ "%.6f, %.6f" | format(latitude, longitude) }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Reported by:</span>
+                <span class="detail-value">{{ user_name }}</span>
+            </div>
+        </div>
+        
+        {% if is_emergency %}
+        <div class="emergency-actions">
+            <h3>Emergency Status Confirmed:</h3>
+            <ul>
+                <li>🚨 Emergency situation detected with {{ "%.1f%%" | format(confidence) }} confidence</li>
+                <li>📍 Location coordinates logged and recorded</li>
+                <li>⚠️ Immediate response protocols should be activated</li>
+                <li>📧 Ready to send alerts to emergency contacts</li>
+            </ul>
+        </div>
+        
+        {% if show_email_upload %}
+        <div class="email-alert-section">
+            <h3>🚨 Send Emergency Alerts</h3>
+            <p>Upload a text file containing email addresses (one per line) to notify emergency contacts:</p>
+            
+            <form action="{{ url_for('send_emergency_alerts') }}" method="post" enctype="multipart/form-data" class="email-form">
+                <input type="hidden" name="zone_name" value="{{ zone_name }}">
+                <input type="hidden" name="user_name" value="{{ user_name }}">
+                <input type="hidden" name="confidence" value="{{ confidence }}">
+                <input type="hidden" name="latitude" value="{{ latitude }}">
+                <input type="hidden" name="longitude" value="{{ longitude }}">
+                
+                <div class="file-upload-container">
+                    <label for="email_file" class="file-label">📧 Select Email List (.txt file):</label>
+                    <input type="file" id="email_file" name="email_file" accept=".txt" required class="file-input">
+                    <small class="file-help">Format: One email address per line</small>
+                </div>
+                
+                <button type="submit" class="btn btn-emergency">🚨 Send Emergency Alerts</button>
+            </form>
+        </div>
+        {% endif %}
+        
+        <div class="emergency-contact">
+            <h3>Immediate Actions:</h3>
+            <p>🚨 <strong>Stay Alert:</strong> Monitor local emergency broadcasts and official channels</p>
+            <p>📞 <strong>Emergency Services:</strong> Call local emergency number if immediate danger</p>
+            <p>🏃 <strong>Safety First:</strong> Follow local emergency procedures and evacuation routes if advised</p>
+            <p>📱 <strong>Stay Connected:</strong> Keep communication devices charged and accessible</p>
+        </div>
+        {% else %}
+        <div class="normal-message">
+            <h3>Status: Normal Conditions</h3>
+            <p>No emergency situation detected in your area. Environmental conditions appear stable. Continue normal activities while staying aware of changing conditions.</p>
+            <div class="normal-tips">
+                <h4>Stay Prepared:</h4>
+                <ul>
+                    <li>Keep emergency supplies updated</li>
+                    <li>Monitor weather and environmental conditions</li>
+                    <li>Stay informed about local emergency procedures</li>
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="action-buttons">
+        <a href="{{ url_for('prediction') }}" class="action-button">🔄 New Prediction</a>
+        <a href="{{ url_for('index') }}" class="action-button">🏠 Home</a>
+    </div>
+</div>
+
+<style>
+.email-alert-section {
+    background-color: #fff3cd;
+    border: 2px solid #ffeaa7;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.email-form {
+    margin-top: 15px;
+}
+
+.file-upload-container {
+    margin-bottom: 15px;
+}
+
+.file-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #856404;
+}
+
+.file-input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: white;
+}
+
+.file-help {
+    display: block;
+    color: #666;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.btn-emergency {
+    background-color: #dc3545;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-emergency:hover {
+    background-color: #c82333;
+}
+
+.normal-tips {
+    background-color: #d1ecf1;
+    border-radius: 6px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.normal-tips h4 {
+    color: #0c5460;
+    margin-top: 0;
+}
+
+.normal-tips ul {
+    color: #0c5460;
+    margin-bottom: 0;
+}
+</style>
+{% endblock %}

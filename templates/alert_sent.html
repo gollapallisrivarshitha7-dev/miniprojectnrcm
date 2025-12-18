@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts Sent - Emergency Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="result-card">
+            <div class="result-header">
+                <h1>🚨 Emergency Alerts Sent</h1>
+            </div>
+            
+            <div class="alert-summary">
+                <div class="summary-item">
+                    <span class="label">Zone:</span>
+                    <span class="value">{{ zone_name }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Alerts Sent:</span>
+                    <span class="value">{{ success_count }} / {{ email_count }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Status:</span>
+                    <span class="value success">{% if success_count == email_count %}All alerts sent successfully{% else %}{{ success_count }} alerts sent{% endif %}</span>
+                </div>
+            </div>
+            
+            <div class="next-steps">
+                <h3>Next Steps:</h3>
+                <ul>
+                    <li>Monitor emergency response</li>
+                    <li>Coordinate with local authorities</li>
+                    <li>Keep residents informed</li>
+                    <li>Document the incident</li>
+                </ul>
+            </div>
+            
+            <div class="actions">
+                <a href="{{ url_for('prediction') }}" class="btn btn-primary">Make Another Prediction</a>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

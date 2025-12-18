@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Model Management</h1>
+    <p class="page-subtitle">Load your trained AI models for disaster prediction</p>
+</div>
+
+<div class="models-section">
+    <div class="model-card">
+        <div class="model-icon">🤖</div>
+        <h2>Load Trained Models</h2>
+        <p>Initialize your pre-trained DNN+CNN hybrid model and preprocessing components</p>
+        
+        <div class="model-files">
+            <div class="file-item">
+                <span class="file-icon">🧠</span>
+                <span class="file-name">dnn_cnn_model.h5</span>
+                <span class="file-desc">Main AI Model</span>
+            </div>
+            <div class="file-item">
+                <span class="file-icon">🏷️</span>
+                <span class="file-name">label_encoder.pkl</span>
+                <span class="file-desc">Label Encoder</span>
+            </div>
+            <div class="file-item">
+                <span class="file-icon">⚖️</span>
+                <span class="file-name">scaler.pkl</span>
+                <span class="file-desc">Feature Scaler</span>
+            </div>
+            <div class="file-item">
+                <span class="file-icon">📈</span>
+                <span class="file-name">training_history.pkl</span>
+                <span class="file-desc">Training History</span>
+            </div>
+        </div>
+        
+        <form method="POST" action="{{ url_for('load_models') }}" class="load-form">
+            <button type="submit" class="load-button">Load All Models</button>
+        </form>
+        
+        <div class="model-info">
+            <h3>Model Architecture:</h3>
+            <ul>
+                <li>Hybrid DNN + CNN architecture</li>
+                <li>Multi-class disaster classification</li>
+                <li>Real-time prediction capability</li>
+                <li>Confidence scoring system</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
